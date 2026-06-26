@@ -1,0 +1,9 @@
+_target_: hydra_plugins.hydra_ray_launcher.ray_launcher.RayLauncher
+
+ray:
+  init:
+    num_gpus: 0  # 告诉 Ray 你的机器总共有几张 GPU
+    num_cpus: 8
+  remote:
+    num_gpus: 0  # 告诉 Ray 每个任务需要独占几张 GPU
+    num_cpus: 1

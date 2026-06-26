@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS / local caches
+.DS_Store
+.hydra/
+.mplconfig/
+.fontconfig/
+
+# Experiment outputs
+output/
+multirun/
+model_results*/
+*.log
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,7 @@
+defaults:
+  - default
+
+path: amazon/chronos-t5-tiny
+type: ChronosTS
+device_map: cpu
+dtype: bfloat16

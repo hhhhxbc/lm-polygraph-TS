@@ -1,0 +1,26 @@
+dataset_repo: autogluon/chronos_datasets
+dataset_name: monash_temperature_rain
+split: train
+target_col: t_mean
+context_length: 512
+prediction_length: 30
+max_items: null
+device_map: auto
+dtype: float32
+
+once_cfg:
+  temperature: 1.0
+  top_k: 50
+  top_p: 1.0
+  num_samples: 20
+
+multiple_cfg:
+  num_samples: 20
+  temperature: 1.0
+  top_k: 50
+  top_p: 1.0
+  top_token_count: 20
+  sample_u_low: 0.1
+  sample_u_high: 0.9
+  multi_step_length: 8
+  seed: 0

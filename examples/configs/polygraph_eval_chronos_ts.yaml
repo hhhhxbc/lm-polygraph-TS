@@ -1,0 +1,45 @@
+hydra:
+  run:
+    dir: ${cache_path}/ts/${model.path}/${dataset_repo}_${dataset_name}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+defaults:
+  - model: chronos_t5_tiny
+  - estimators: ts_contenders
+  - stat_calculators: ts_calculators
+  - _self_
+
+cache_path: ./workdir/output
+save_path: '${hydra:run.dir}'
+task: ts
+
+# Chronos dataset setup
+dataset_repo: autogluon/chronos_datasets
+dataset_name: monash_temperature_rain
+target_col: t_mean
+eval_split: train
+load_from_disk: false
+
+# TS windowing
+context_length: 48
+prediction_length: 24
+
+# Generation/sampling
+max_new_tokens: ${prediction_length}
+num_samples: 10
+generation_params:
+  temperature: 0.8
+  top_k: 50
+  top_p: 1.0
+
+# DTW configs
+tau: 1.0
+dtw_threshold: 1.0
+dtw_window: 1
+dtw_max_step: 4.0
+
+# run
+ignore_exceptions: false
+batch_size: 64
+subsample_eval_dataset: 20
+seed:
+  - 1

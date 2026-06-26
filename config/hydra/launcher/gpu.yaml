@@ -1,0 +1,7 @@
+_target_: hydra_plugins.hydra_ray_launcher.ray_launcher.RayLauncher
+
+ray:
+  init:
+    num_gpus: 4
+  remote:
+    num_gpus: 1
